@@ -55,10 +55,14 @@
  },
  "database_sha256_matches_recorded": true,
  "pytest": {
-  "passed": 88,
-  "skipped": 10,
-  "skip_reason": "ORT_DYLIB_PATH is not set: the native model tests skip",
-  "log": "artifacts/ossie-0.3-sample/pytest.txt",
+  "passed": 98,
+  "skipped": 0,
+  "log": "artifacts/ossie-0.3-sample/pytest-native.txt",
+  "without_onnx_runtime": {
+   "passed": 88,
+   "skipped": 10,
+   "log": "artifacts/ossie-0.3-sample/pytest.txt"
+  },
   "new_test": "tests/test_catalog.py::test_the_sample_archive_loads fails on the previous archive and passes on the new one"
  },
  "northsea_smoke": {
@@ -78,11 +82,37 @@
   "record": "artifacts/ossie-0.3-sample/northsea-smoke.json"
  },
  "not_rerun": [
-  "Rust tests, Clippy, rustfmt: native/src/lib.rs has no change",
-  "the 10 native model tests and the native smoke test: no ONNX Runtime path in this session",
-  "tev1 evaluation",
   "exact and mixed spatial examples: they read only the database, which has no change",
   "cache benchmark"
  ],
- "backup_directory": "backups/before-ossie-0.3-sample-20261206T123935Z"
+ "backup_directory": "backups/before-ossie-0.3-sample-20261206T123935Z",
+ "rust": {
+  "tests_passed": 4,
+  "clippy": "passed with -D warnings",
+  "rustfmt": "passed",
+  "source_change": "none",
+  "logs": [
+   "artifacts/ossie-0.3-sample/cargo-test.txt",
+   "artifacts/ossie-0.3-sample/clippy.txt",
+   "artifacts/ossie-0.3-sample/fmt.txt"
+  ]
+ },
+ "northsea_smoke_native": {
+  "backend": "rust-laya-onnx",
+  "result_count": 106,
+  "baseline_count": 106,
+  "exact_ids_match": true,
+  "equal_to_artifacts/duckdb2/northsea-smoke.json": "all fields except the time, the source hashes and the durations",
+  "record": "artifacts/ossie-0.3-sample/northsea-smoke-native.json"
+ },
+ "tev1": {
+  "backend": "local-rust-laya-and-duckdb",
+  "requests": 256,
+  "valid": 256,
+  "correct": 250,
+  "spatial_full_id_set_matches_baseline": true,
+  "failures": "the same 6 cases as artifacts/duckdb2/tev1/report.json",
+  "records_sha256_equal": true,
+  "report": "artifacts/ossie-0.3-sample/tev1/report.json"
+ }
 }

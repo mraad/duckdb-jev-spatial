@@ -408,7 +408,7 @@ They do not change the database or the NorthSea metadata.
 | 2026-11-18 | Capital selection example, with a rewording study | Not run | Not run | Threshold 14/20 rows; top city 9/10 countries; no source change | [capitals-example-validation.json](../artifacts/capitals-example-validation.json) |
 | 2026-11-18 | DuckDB 2.0.0 and a larger-model trial | 97 | 4 | All NorthSea results equal to DuckDB 1.5.6; Qwen3-8B 20/20 and 18/20, gpt-5.6-sol 20/20 and 20/20 on the capital question | [duckdb2-validation.json](../artifacts/duckdb2-validation.json) |
 | 2026-11-18 | Audit fixes: option rule, abstain branch, shared baseline query, CLI metadata errors | 95 | Not run | 106 IDs; tev1 256 valid, 250 correct; tev1 records unchanged | [audit-fixes-validation.json](../artifacts/audit-fixes-validation.json) |
-| 2026-12-06 | Sample metadata and reader on Apache Ossie 0.3.0.dev0 | 88, and 10 skipped with no ONNX Runtime | Not run | 106 IDs, equal to the earlier records; the Ossie validator passes the three documents; tev1 not run | [ossie-0.3-sample-validation.json](../artifacts/ossie-0.3-sample-validation.json) |
+| 2026-12-06 | Sample metadata and reader on Apache Ossie 0.3.0.dev0 | 98 | 4 | 106 IDs, equal to the earlier records; the Ossie validator passes the three documents; tev1 256 valid, 250 correct | [ossie-0.3-sample-validation.json](../artifacts/ossie-0.3-sample-validation.json) |
 
 Older records can name artifacts that were later pruned.
 Commit `fafa195` contains those files.
