@@ -1,0 +1,88 @@
+{
+ "checked_at": "2026-12-06",
+ "change": "Sample metadata migrated from Apache Ossie 0.2.0.dev0 to 0.3.0.dev0; the reader takes the 0.3.0.dev0 form",
+ "ossie": {
+  "version": "0.3.0.dev0",
+  "repository": "apache/ossie",
+  "commit": "0f80829",
+  "validator": "validation/validate.py",
+  "result": "Validation PASSED for the model, the ontology and the mapping",
+  "log": "artifacts/ossie-0.3-sample/ossie-validator.txt",
+  "warning": "The validator does not syntax-check the 7 metric expressions in the DUCKDB dialect"
+ },
+ "source_changes": [
+  "jev_spatial/catalog.py: extensions() reads nonportable_extensions, vendor ESRI, data as an object",
+  "data/NorthSea.tar.gz: NorthSea.ossie.yaml and NorthSea.ontology.yaml migrated; NorthSea.mapping.yaml added",
+  "tests/conftest.py, tests/test_catalog.py: fixture in the 0.3.0.dev0 form; new test that loads the archive",
+  "README.md, CLAUDE.md, docs/python-planner.md, docs/validation.md"
+ ],
+ "migration": {
+  "script": "artifacts/ossie-0.3-sample/migrate_sample.py",
+  "model": [
+   "version 0.3.0.dev0",
+   "27 custom_extensions blocks renamed to nonportable_extensions; vendor ARCGIS to ESRI; data from a JSON string to an object",
+   "60 field expressions: dialects ANSI_SQL to sql",
+   "7 metric expressions: dialects ANSI_SQL to nonportable_dialects DUCKDB"
+  ],
+  "ontology": [
+   "version 0.3.0.dev0",
+   "= to == in 2 formulas",
+   "embedded ontology_mappings moved to NorthSea.mapping.yaml"
+  ],
+  "not_changed": [
+   "NorthSea.ddb",
+   "knowledge/datasets/Wells.md",
+   "knowledge/datasets/Pipelines.md",
+   "names, descriptions, synonyms, sample values, keys, relationships, concepts"
+  ]
+ },
+ "archive": {
+  "path": "data/NorthSea.tar.gz",
+  "sha256": "73ff5af9675659272e6cf8c883ce5189821991de96d4522e738874931d3e740c",
+  "bytes": 5484517,
+  "previous_sha256": "f834eccf2b2019ff099f028813524ae4ebd13562c579c79682a0d59d61e196bf",
+  "files": 6,
+  "file_sha256": {
+   "data/NorthSea/NorthSea.ddb": "37262552dc78051fcceb074e8b02f23de8783fd084f8cd3d7862a43f241b596f",
+   "data/NorthSea/NorthSea.mapping.yaml": "31b5e6a33fbc06721275ba5bfd978ab3ffca03ba54edce6964d621d5d446ff8b",
+   "data/NorthSea/NorthSea.ontology.yaml": "d061efe9c6fbe3faf59e87dfb4584d633263fd4f4027e9cb68efa5f3e8e99980",
+   "data/NorthSea/NorthSea.ossie.yaml": "105644822517fb25ebc5e957875b2b065049d761a9de45167d803ef1f41871ac",
+   "data/NorthSea/knowledge/datasets/Pipelines.md": "e68f8dfae81e84a42eaed8d681484fe6a380bba68c03cdf1bf4c2cf0f9c4fbad",
+   "data/NorthSea/knowledge/datasets/Wells.md": "b415e7943dde2070ca27db1002187ed4dec0a18070f382cd4d791ce0bbfafef4"
+  },
+  "owner_metadata": "uid 0, gid 0, empty user and group names",
+  "macos_metadata_excluded": true
+ },
+ "database_sha256_matches_recorded": true,
+ "pytest": {
+  "passed": 88,
+  "skipped": 10,
+  "skip_reason": "ORT_DYLIB_PATH is not set: the native model tests skip",
+  "log": "artifacts/ossie-0.3-sample/pytest.txt",
+  "new_test": "tests/test_catalog.py::test_the_sample_archive_loads fails on the previous archive and passes on the new one"
+ },
+ "northsea_smoke": {
+  "backend": "python-laya",
+  "result_count": 106,
+  "baseline_count": 106,
+  "exact_ids_match": true,
+  "equal_to_artifacts/duckdb2/northsea-smoke.json": [
+   "plan",
+   "sql",
+   "parameters",
+   "result_ids",
+   "laya_status_probe",
+   "hybrid count and false positive IDs"
+  ],
+  "database_unchanged": true,
+  "record": "artifacts/ossie-0.3-sample/northsea-smoke.json"
+ },
+ "not_rerun": [
+  "Rust tests, Clippy, rustfmt: native/src/lib.rs has no change",
+  "the 10 native model tests and the native smoke test: no ONNX Runtime path in this session",
+  "tev1 evaluation",
+  "exact and mixed spatial examples: they read only the database, which has no change",
+  "cache benchmark"
+ ],
+ "backup_directory": "backups/before-ossie-0.3-sample-20261206T123935Z"
+}

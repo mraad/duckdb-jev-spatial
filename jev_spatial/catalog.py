@@ -1,6 +1,5 @@
 """Read the NorthSea Ossie contract; never execute SQL found in metadata."""
 import hashlib
-import json
 import re
 from pathlib import Path
 
@@ -15,9 +14,9 @@ def identifier(value):
 
 def extensions(field):
     result = {}
-    for extension in field.get("custom_extensions", []):
-        if extension["vendor_name"] == "ARCGIS":
-            result.update(json.loads(extension["data"]))
+    for extension in field.get("nonportable_extensions", []):  # Apache Ossie 0.3.0.dev0: data is an object
+        if extension["vendor_name"] == "ESRI":
+            result.update(extension["data"])
     return result
 
 
