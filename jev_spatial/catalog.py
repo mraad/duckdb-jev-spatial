@@ -15,7 +15,7 @@ def identifier(value):
 def extensions(field):
     result = {}
     for extension in field.get("nonportable_extensions", []):  # Apache Ossie 0.3.0.dev0: data is an object
-        if extension["vendor_name"] == "ARCGIS":
+        if extension["vendor_name"] == "ESRI":
             result.update(extension["data"])
     return result
 

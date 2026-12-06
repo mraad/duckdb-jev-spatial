@@ -152,7 +152,7 @@ This table shows how the planner grounds the example question:
 |---|---|---|
 | wells | Ossie dataset `Wells`, source `NorthSea.main.Wells` | `main."Wells"` |
 | depth | Grammar alias for the Ossie synonym `well water depth` | `Wells.water_depth` |
-| > 350 meters | Ossie numeric datatype and ARCGIS unit `meters` | `water_depth > CAST(? AS DOUBLE PRECISION)`, value 350 |
+| > 350 meters | Ossie numeric datatype and ESRI unit `meters` | `water_depth > CAST(? AS DOUBLE PRECISION)`, value 350 |
 | in-service pipeline | Ossie and OKF `current_phase` values | `Pipelines.current_phase = ?`, value `IN SERVICE` |
 | within 5 km | Ontology `Feature.within_distance`; project CRS instructions | `ST_DWithin` in EPSG:3035, value 5000 |
 | a pipeline | Existential quantification | Correlated `EXISTS`; no duplicate wells |
@@ -227,7 +227,7 @@ The loader reads the query meaning from structured Ossie fields:
 
 - `Wells.water_depth` must have a supported depth synonym. The current export uses `well water depth`.
 - No other Wells field can use `depth`, `water depth`, or `well water depth` as a name or synonym.
-- `water_depth` must be numeric. Its ARCGIS unit must be `meters`.
+- `water_depth` must be numeric. Its ESRI unit must be `meters`.
 - `Pipelines.current_phase` must be a string field. Its sample values must contain `IN SERVICE`.
 - The project instructions must specify EPSG:3035 for metric distances.
 - Wells, Pipelines, and Discoveries must use the expected sources and EPSG:4326 geometry.
