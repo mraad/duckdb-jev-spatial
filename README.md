@@ -66,10 +66,12 @@ The archive contains these files:
 - `NorthSea/NorthSea.ddb`: the DuckDB database.
 - `NorthSea/NorthSea.ossie.yaml`: the Ossie schema.
 - `NorthSea/NorthSea.ontology.yaml`: the ontology.
+- `NorthSea/NorthSea.mapping.yaml`: the mapping from the ontology to the Ossie schema. The planner does not read it.
 - `NorthSea/knowledge/datasets/Wells.md` and `NorthSea/knowledge/datasets/Pipelines.md`: the knowledge documents.
 
 The SQL examples need only the database.
-The Python planner, the smoke test, and tev1 also need the three metadata items.
+The schema, the ontology and the mapping use Apache Ossie `0.3.0.dev0`.
+The Python planner, the smoke test, and tev1 also need the schema, the ontology, and the knowledge documents.
 In the `data` directory, source control tracks only `data/NorthSea.tar.gz`.
 
 Caution: Extraction replaces files in `data/NorthSea` that have the same names.

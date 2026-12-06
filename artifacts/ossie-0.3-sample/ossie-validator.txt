@@ -1,0 +1,5 @@
+apache/ossie 0f80829, validation/validate.py
+  [SQL] Warning: dialect 'DUCKDB' is not supported by this validator; 7 expressions not syntax-checked
+Validation PASSED: NorthSea.ossie.yaml
+Validation PASSED: NorthSea.ontology.yaml
+Validation PASSED: NorthSea.mapping.yaml

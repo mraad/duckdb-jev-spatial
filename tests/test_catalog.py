@@ -1,4 +1,6 @@
 import hashlib
+import tarfile
+from pathlib import Path
 
 import pytest
 import yaml
@@ -10,6 +12,16 @@ def legacy_files(project):
     (project / 'okf').mkdir()
     (project / 'okf/Wells.md').write_text('## `water_depth`\nAlso called: water depth, depth\n')
     (project / 'okf/Pipelines.md').write_text('IN SERVICE')
+
+
+def test_the_sample_archive_loads(tmp_path):
+    # The other tests use a small fixture, so only this one sees the reader and the sample disagree.
+    with tarfile.open(Path(__file__).parent.parent / 'data/NorthSea.tar.gz') as archive:
+        archive.extractall(tmp_path, members=[m for m in archive if not m.name.endswith('.ddb')], filter='data')
+    project = tmp_path / 'NorthSea'
+    assert Catalog(project).metadata_layout == 'knowledge/datasets'
+    for name in ('NorthSea.ossie.yaml', 'NorthSea.ontology.yaml', 'NorthSea.mapping.yaml'):
+        assert yaml.safe_load((project / name).read_text())['version'] == '0.3.0.dev0'
 
 
 def test_knowledge_sources_and_depth_aliases(catalog_project):
