@@ -15,12 +15,12 @@ def catalog_project(tmp_path):
     }.items():
         fields = [{'name': n, 'datatype': t, 'description': n} for n, t in [('OBJECTID', 'Integer'), *extra]]
         if table == 'Wells':
-            fields[1]['custom_extensions'] = [{'vendor_name': 'ARCGIS', 'data': '{"unit":"meters"}'}]
+            fields[1]['nonportable_extensions'] = [{'vendor_name': 'ARCGIS', 'data': {'unit': 'meters'}}]
             fields[1]['ai_context'] = {'synonyms': ['well water depth']}
         if table == 'Pipelines':
             fields[1]['ai_context'] = {'sample_values': ['IN SERVICE', 'DECOMMISSIONED']}
-        fields.append({'name': 'geometry', 'datatype': 'String', 'custom_extensions': [
-            {'vendor_name': 'ARCGIS', 'data': '{"wkid":4326}'}]})
+        fields.append({'name': 'geometry', 'datatype': 'String', 'nonportable_extensions': [
+            {'vendor_name': 'ARCGIS', 'data': {'wkid': 4326}}]})
         datasets.append({'name': table, 'source': f'NorthSea.main.{table}', 'fields': fields})
     (tmp_path / 'NorthSea.ossie.yaml').write_text(yaml.safe_dump({
         'ai_context': {'instructions': 'Project to EPSG:3035'}, 'datasets': datasets}))

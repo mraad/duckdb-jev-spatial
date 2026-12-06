@@ -1,5 +1,4 @@
 import hashlib
-import json
 
 import pytest
 import yaml
@@ -87,13 +86,13 @@ def test_contract_drift_is_rejected(catalog_project, change, message):
     elif change == 'depth_type':
         depth['datatype'] = 'String'
     elif change == 'depth_unit':
-        depth['custom_extensions'][0]['data'] = json.dumps({'unit': 'feet'})
+        depth['nonportable_extensions'][0]['data'] = {'unit': 'feet'}
     elif change == 'phase_values':
         phase['ai_context']['sample_values'] = ['DECOMMISSIONED']
     elif change == 'phase_type':
         phase['datatype'] = 'Integer'
     elif change == 'geometry_crs':
-        wells['fields'][-1]['custom_extensions'][0]['data'] = json.dumps({'wkid': 3857})
+        wells['fields'][-1]['nonportable_extensions'][0]['data'] = {'wkid': 3857}
     elif change == 'distance_crs':
         model['ai_context']['instructions'] = 'Measure in EPSG:4326'
     elif change == 'table_source':
